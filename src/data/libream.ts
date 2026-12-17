@@ -197,7 +197,7 @@ export const HOME_CONTENT = {
   hero: {
     headline: "We Build SaaS Products That Actually Ship.",
     subtitle:
-      "Libream is a small, senior engineering team. We help founders launch multi-tenant SaaS platforms, billing, and mobile apps—while building our own lightweight cloud tools on the side.",
+      "Libream is a small, senior engineering and growth team. We take on freelance & contract builds, run digital marketing, and build our own SaaS & cloud tools in-house.",
     primaryCta: { label: "Scope a Build", href: "/contact" },
     secondaryCta: { label: "Explore Services", href: "/services" },
     videoSrc: "/media/libream-hero.mp4",
@@ -465,7 +465,7 @@ export const SERVICES_CONTENT = {
   eyebrow: "What We Build",
   heading: "From SaaS MVP to Paying Customers",
   subheading:
-    "Whether you're launching your first SaaS product or untangling a growing codebase, pick the modules you need below to get a realistic sprint estimate.",
+    "Whether you're launching a SaaS product, need dedicated freelance engineering sprints, or want to untangle a growing codebase, pick the modules you need below to get a realistic estimate.",
   items: [
     {
       id: "saas-products-mvps",
@@ -1071,7 +1071,7 @@ export const BUILD_WITH_US_CONTENT = {
   eyebrow: "Join the Team",
   heading: "Build Real SaaS Products With Us",
   subheading:
-    "We're a small, senior-minded team—no endless meetings or agency bureaucracy. Pick your stack below to see where you fit and send us a quick note about what you've shipped.",
+    "We're a small, senior-minded team—open to both full-time builders and independent freelance collaborators. Pick your stack below to see where you fit and send us a quick note about what you've shipped.",
   photos: [
     {
       id: "bwu-squad",
