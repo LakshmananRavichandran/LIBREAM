@@ -195,9 +195,9 @@ export const HOME_STUDIO_PHOTOS: StudioPhoto[] = [
 
 export const HOME_CONTENT = {
   hero: {
-    headline: "Software That Ships. Cloud Tools in the Making.",
+    headline: "We Build SaaS Products That Actually Ship.",
     subtitle:
-      "Libream engineers resilient Next.js platforms, cross-platform mobile apps, and automated cloud backends—while developing our own practical SaaS tools in-house.",
+      "Libream is a small, senior engineering team. We help founders launch multi-tenant SaaS platforms, billing, and mobile apps—while building our own lightweight cloud tools on the side.",
     primaryCta: { label: "Scope a Build", href: "/contact" },
     secondaryCta: { label: "Explore Services", href: "/services" },
     videoSrc: "/media/libream-hero.mp4",
@@ -316,9 +316,9 @@ export const HOME_CONTENT = {
 
 export const WHY_US_CONTENT = {
   eyebrow: "Why Libream",
-  heading: "Closing the Production Handoff Gap",
+  heading: "Built by Engineers Who Stay Through Launch",
   subheading:
-    "Pushing code to a repository is only half the engineering lifecycle. Toggle the simulator below to inspect where typical freelance delivery stops—and where Libream owns production reliability.",
+    "Most agencies hand over a repo and disappear right before things get real. We stick around for the messy parts—billing webhooks, auth edge cases, and your first 100 paying users.",
   pipeline: [
     {
       id: "idea",
@@ -462,10 +462,10 @@ export const WHY_US_CONTENT = {
 };
 
 export const SERVICES_CONTENT = {
-  eyebrow: "Engineering Services",
-  heading: "Production Blueprints & Sprint Estimation",
+  eyebrow: "What We Build",
+  heading: "From SaaS MVP to Paying Customers",
   subheading:
-    "Inspect business outcomes and technical architecture across all six service tracks, then estimate your module timeline before scoping a build.",
+    "Whether you're launching your first SaaS product or untangling a growing codebase, pick the modules you need below to get a realistic sprint estimate.",
   items: [
     {
       id: "saas-products-mvps",
@@ -770,10 +770,10 @@ export const SERVICES_CONTENT = {
 };
 
 export const LAB_CONTENT = {
-  eyebrow: "Behind the Curtain",
-  heading: "Our In-House Software Lab",
+  eyebrow: "Our Own Products",
+  heading: "Inside the Libream SaaS Lab",
   subheading:
-    "Alongside client engineering, Libream builds its own suite of practical cloud apps in-house. We are in active early development—no inflated metrics or fake ratings, just disciplined engineering toward tools we use ourselves every day.",
+    "When we're not shipping client SaaS platforms, we build our own small, focused cloud tools. No inflated vanity metrics—just honest software we use in our own studio every day.",
   tools: [
     {
       id: "lab-cloud-01",
@@ -924,9 +924,9 @@ export const PROCESS_CONTENT = {
 
 export const BUILD_NOTES_CONTENT = {
   eyebrow: "Build Notes",
-  heading: "Engineering & Product Notes",
+  heading: "Lessons From Shipping SaaS",
   subheading:
-    "Concise, field-tested notes on scoping v1 architectures, building calm user interfaces, and maintaining dependable production stacks.",
+    "Short, honest notes from our engineers on scoping v1 SaaS products, avoiding over-engineering, and keeping production apps fast.",
   categories: ["All", "Product", "Engineering", "Design"] as const,
   notes: [
     {
@@ -1068,10 +1068,10 @@ export const BUILD_NOTES_CONTENT = {
 };
 
 export const BUILD_WITH_US_CONTENT = {
-  eyebrow: "Engineering & Design Careers",
-  heading: "Build Production Systems With a High-Craft Team",
+  eyebrow: "Join the Team",
+  heading: "Build Real SaaS Products With Us",
   subheading:
-    "Libream is a small, senior-minded product studio shipping client platforms and our own cloud tools. Match your technical stack below to see open tracks and submit a concise engineering intro.",
+    "We're a small, senior-minded team—no endless meetings or agency bureaucracy. Pick your stack below to see where you fit and send us a quick note about what you've shipped.",
   photos: [
     {
       id: "bwu-squad",
@@ -1212,10 +1212,10 @@ export const BUILD_WITH_US_CONTENT = {
 };
 
 export const CONTACT_CONTENT = {
-  eyebrow: "Project Discovery & Scoping",
-  heading: "Scope Your Next Production Build",
+  eyebrow: "Start a Project",
+  heading: "Let's Scope Your SaaS Build",
   subheading:
-    "Configure your service track, target timeline, and budget range below. Our live scoping panel previews your engagement model—and our engineering team responds with a written technical plan within 24 hours.",
+    "Tell us what you're building, your timeline, and your budget. We'll review it and send back a clear, no-fluff technical plan within 24 hours.",
   timelines: ["2–4 Weeks", "1–2 Months", "Ongoing"] as const,
   budgets: [
     "Under $3,000",
