@@ -195,9 +195,9 @@ export const HOME_STUDIO_PHOTOS: StudioPhoto[] = [
 
 export const HOME_CONTENT = {
   hero: {
-    headline: "We Build SaaS Products That Actually Ship.",
+    headline: "SaaS Solutions, Engineering & Growth That Ship.",
     subtitle:
-      "Libream is a small, senior engineering and growth team. We take on freelance & contract builds, run digital marketing, and build our own SaaS & cloud tools in-house.",
+      "Libream is a small, senior engineering and growth team. We provide SaaS solutions, take on freelance & contract builds, and run digital marketing.",
     primaryCta: { label: "Scope a Build", href: "/contact" },
     secondaryCta: { label: "Explore Services", href: "/services" },
     videoSrc: "/media/libream-hero.mp4",
