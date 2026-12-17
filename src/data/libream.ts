@@ -197,7 +197,7 @@ export const HOME_CONTENT = {
   hero: {
     headline: "SaaS Solutions, Engineering & Growth That Ship.",
     subtitle:
-      "Libream is a small, senior engineering and growth team. We provide SaaS solutions, take on freelance & contract builds, and run digital marketing.",
+      "Libream is a small, senior engineering and growth team. We build and provide SaaS, take on freelance & contract builds, and run digital marketing.",
     primaryCta: { label: "Scope a Build", href: "/contact" },
     secondaryCta: { label: "Explore Services", href: "/services" },
     videoSrc: "/media/libream-hero.mp4",
