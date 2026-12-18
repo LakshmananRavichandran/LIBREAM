@@ -169,7 +169,6 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Services", href: "/services" },
   { label: "Our Lab", href: "/our-lab" },
   { label: "Build Notes", href: "/build-notes" },
-  { label: "Build With Us", href: "/build-with-us" },
 ];
 
 export const HOME_STUDIO_PHOTOS: StudioPhoto[] = [
@@ -1236,4 +1235,155 @@ export const SOCIAL_LINKS = [
     icon: "linkedin" as const,
   },
   { label: "X", href: "https://x.com/libream", icon: "x" as const },
+];
+
+export const mission = {
+  headline: "We turn your idea into a product people actually use.",
+  subline:
+    "Libream is a small team of engineers and marketers. Tell us what you want to build or grow, and we'll build it, launch it, and stay with you after.",
+  paths: [
+    {
+      title: "I have an idea",
+      text: "You have a product or SaaS concept and want a senior team to scope, design, and ship v1.",
+      href: "/contact?scenario=idea",
+    },
+    {
+      title: "I need a website",
+      text: "You need a fast, clear website that explains what you do and turns visitors into customers.",
+      href: "/contact?scenario=website",
+    },
+    {
+      title: "I need help growing",
+      text: "You already have a product and want practical digital marketing to reach more users.",
+      href: "/contact?scenario=growth",
+    },
+  ],
+  promises: [
+    "A real person replies within 24 hours.",
+    "Plain-language quotes. No hidden costs.",
+    "You own your code and your data.",
+  ],
+} as const;
+
+export const founderNote = {
+  name: "[Founder name]",
+  role: "[Founder, Libream]",
+  message:
+    "We are a small team, so when you write to us, the person replying is the same engineer who will actually build your product. We don't pass you off to account managers or read from sales scripts. Even if you only have a rough idea scribbled in a note, that's a great place to start.",
+} as const;
+
+export type ServiceCategory = "Software" | "Growth";
+
+export interface Service {
+  id: string;
+  number: string;
+  title: string;
+  category: ServiceCategory;
+  description: string;
+  icon:
+    | "Laptop"
+    | "LayoutDashboard"
+    | "Bot"
+    | "Smartphone"
+    | "Zap"
+    | "Wrench"
+    | "Megaphone"
+    | "MapPin"
+    | "MousePointerClick"
+    | "BarChart3";
+}
+
+export const serviceCategories = ["All", "Software", "Growth"] as const;
+
+export const services: Service[] = [
+  {
+    id: "web-apps-mvps",
+    number: "01",
+    title: "Web Apps & Startup MVPs",
+    category: "Software",
+    description:
+      "Complete custom web apps and first-version products with user logins, dashboards, and online payments.",
+    icon: "Laptop",
+  },
+  {
+    id: "business-portals",
+    number: "02",
+    title: "Business Portals & Internal Tools",
+    category: "Software",
+    description:
+      "Replace messy spreadsheets and chat threads with a clean, custom portal for your team or clients.",
+    icon: "LayoutDashboard",
+  },
+  {
+    id: "ai-helpers-integrations",
+    number: "03",
+    title: "AI Helpers & Tool Integrations",
+    category: "Software",
+    description:
+      "Connect your CRM, payments, WhatsApp, or AI tools so repetitive daily work runs automatically.",
+    icon: "Bot",
+  },
+  {
+    id: "mobile-apps",
+    number: "04",
+    title: "Mobile Apps (iOS & Android)",
+    category: "Software",
+    description:
+      "Smooth apps for iPhones and Android phones connected directly to your cloud backend.",
+    icon: "Smartphone",
+  },
+  {
+    id: "speed-upgrades",
+    number: "05",
+    title: "Website & App Speed Upgrades",
+    category: "Software",
+    description:
+      "Fix slow, buggy, or outdated websites and apps so they load fast and work reliably again.",
+    icon: "Zap",
+  },
+  {
+    id: "monthly-partner",
+    number: "06",
+    title: "Monthly Tech & Design Partner",
+    category: "Software",
+    description:
+      "Ongoing monthly help for updates, bug fixes, new features, and keeping everything running smoothly.",
+    icon: "Wrench",
+  },
+  {
+    id: "performance-marketing",
+    number: "07",
+    title: "Performance Marketing (Paid Ads)",
+    category: "Growth",
+    description:
+      "Running and optimizing lead-generation and sales campaigns on Meta (Instagram/Facebook), Google, and LinkedIn.",
+    icon: "Megaphone",
+  },
+  {
+    id: "seo-local-search",
+    number: "08",
+    title: "SEO & Local Search (Google Business)",
+    category: "Growth",
+    description:
+      "Helping businesses rank higher on Google Search and Google Maps so local customers find them first.",
+    icon: "MapPin",
+  },
+  {
+    id: "landing-page-cro",
+    number: "09",
+    title: "Landing Page & Conversion Optimization",
+    category: "Growth",
+    description:
+      "Designing focused campaign pages that turn ad clicks into actual calls, form fills, or sales.",
+    icon: "MousePointerClick",
+  },
+  {
+    id: "analytics-lead-tracking",
+    number: "10",
+    title: "Analytics & Lead Tracking",
+    category: "Growth",
+    description:
+      "Setting up Meta Pixel, Google Analytics, and simple monthly ROI reports so clients see what actually brings revenue.",
+    icon: "BarChart3",
+  },
 ];

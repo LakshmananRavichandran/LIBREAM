@@ -45,6 +45,9 @@ export default function WhyUsPage() {
       {/* 1. Interactive "Handoff Gap" Simulator with SVG Gradient Beam */}
       <section className="border-b border-[#E2E8F0]/80 bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-10 max-w-3xl rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+            Libream covers both building the product and bringing customers to it, so you do not need to find and manage two separate vendors.
+          </p>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
               number="01"

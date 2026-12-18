@@ -24,6 +24,7 @@ import {
 import {
   HOME_CONTENT,
   HOME_STUDIO_PHOTOS,
+  services,
 } from "@/data/libream";
 import {
   LIBREAM_EASE,
@@ -32,6 +33,8 @@ import {
   SpotlightCard,
   WorkplacePhotoFrame,
 } from "@/components/MotionPrimitives";
+import { Hero } from "@/components/Hero";
+import { FounderNote } from "@/components/FounderNote";
 
 function KineticEngineeringMarquee() {
   const baseX = useMotionValue(0);
@@ -105,89 +108,9 @@ export default function HomePage() {
     HOME_CONTENT.scenarios.find((s) => s.id === activeScenarioId) ??
     HOME_CONTENT.scenarios[0];
 
-  const headlineParts = HOME_CONTENT.hero.headline.split(". ");
-
   return (
     <div>
-      {/* 1A. Clean Full-View Hero Statement Immediately Below Sticky Navbar (Zero Video Overlap) */}
-      <section className="relative overflow-hidden bg-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 libream-grid-bg opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_78%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-[10%] h-72 w-72 rounded-full bg-cyan-400/12 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-18 lg:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Masked 3D Display Headline */}
-            <h1 className="font-heading text-4xl font-extrabold tracking-[-0.03em] text-[#0B1120] sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: 40, opacity: 0, rotateX: 16 }}
-                  animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                  style={{ transformPerspective: 900 }}
-                  transition={{ duration: 0.65, delay: 0.05, ease: LIBREAM_EASE }}
-                  className="block"
-                >
-                  {headlineParts[0]}.
-                </motion.span>
-              </span>
-              {headlineParts[1] && (
-                <span className="mt-1 block overflow-hidden">
-                  <motion.span
-                    initial={{ y: 40, opacity: 0, rotateX: 16 }}
-                    animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                    style={{ transformPerspective: 900 }}
-                    transition={{
-                      duration: 0.65,
-                      delay: 0.14,
-                      ease: LIBREAM_EASE,
-                    }}
-                    className="block libream-gradient-text"
-                  >
-                    {headlineParts[1]}
-                  </motion.span>
-                </span>
-              )}
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24, ease: LIBREAM_EASE }}
-              className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg"
-            >
-              {HOME_CONTENT.hero.subtitle}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.32, ease: LIBREAM_EASE }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-            >
-              <Link
-                href={HOME_CONTENT.hero.primaryCta.href}
-                className="group inline-flex items-center gap-2.5 rounded-xl libream-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.62)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_18px_36px_-10px_rgba(6,182,212,0.65)] active:scale-[0.98] sm:text-[15px]"
-              >
-                <span>{HOME_CONTENT.hero.primaryCta.label}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                href={HOME_CONTENT.hero.secondaryCta.href}
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#0B1120] bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1120] transition-all duration-200 hover:bg-[#0B1120] hover:text-white active:scale-[0.98] sm:text-[15px]"
-              >
-                <span>{HOME_CONTENT.hero.secondaryCta.label}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* 1B. Full-Bleed Edge-to-Edge Video Stage (Zero Left/Right Gaps, Zero Overlaid Text) */}
       <section
@@ -523,10 +446,10 @@ export default function HomePage() {
                 </p>
                 <div className="mt-7">
                   <Link
-                    href="/build-with-us"
+                    href="/contact"
                     className="group inline-flex items-center gap-2 rounded-xl border border-[#0B1120] bg-white px-5 py-3 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#0B1120] hover:text-white"
                   >
-                    <span>Match Your Stack</span>
+                    <span>Start a Conversation</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -535,6 +458,76 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Compact What We Do Section (Build & Grow) */}
+      <section className="border-t border-[#E2E8F0] bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-heading text-2xl font-bold text-[#0B1120] sm:text-3xl">
+                What we do
+              </h2>
+              <p className="mt-2 text-sm text-[#475569] sm:text-base">
+                One small team for both building your product and bringing customers to it.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1120] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-md"
+            >
+              <span>See all services</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
+              <h3 className="font-heading text-lg font-bold text-[#0B1120]">
+                Build
+              </h3>
+              <ul className="mt-4 divide-y divide-[#E2E8F0]">
+                {services
+                  .filter((s) => s.category === "Software")
+                  .map((s) => (
+                    <li key={s.id} className="py-3 first:pt-0 last:pb-0">
+                      <p className="text-sm font-semibold text-[#0B1120]">
+                        {s.title}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#475569] line-clamp-1">
+                        {s.description}
+                      </p>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
+              <h3 className="font-heading text-lg font-bold text-[#0B1120]">
+                Grow
+              </h3>
+              <ul className="mt-4 divide-y divide-[#E2E8F0]">
+                {services
+                  .filter((s) => s.category === "Growth")
+                  .map((s) => (
+                    <li key={s.id} className="py-3 first:pt-0 last:pb-0">
+                      <p className="text-sm font-semibold text-[#0B1120]">
+                        {s.title}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#475569] line-clamp-1">
+                        {s.description}
+                      </p>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FounderNote />
     </div>
   );
 }

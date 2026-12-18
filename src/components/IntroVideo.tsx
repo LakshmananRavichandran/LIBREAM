@@ -10,6 +10,13 @@ export function IntroVideo() {
 
   useEffect(() => {
     try {
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+        return;
+      }
       const seen = sessionStorage.getItem(INTRO_SEEN_KEY);
       if (!seen) {
         setVisible(true);

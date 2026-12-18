@@ -15,8 +15,8 @@ import {
 import {
   CONTACT_CONTENT,
   HOME_CONTENT,
-  SERVICES_CONTENT,
   SITE_META,
+  services,
 } from "@/data/libream";
 import {
   PageHero,
@@ -26,9 +26,9 @@ import {
 function ContactBriefInner() {
   const searchParams = useSearchParams();
 
-  const [selectedService, setSelectedService] = useState<string>(
-    SERVICES_CONTENT.items[0].title
-  );
+  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([
+    services[0].id,
+  ]);
   const [selectedTimeline, setSelectedTimeline] = useState<string>(
     CONTACT_CONTENT.timelines[1]
   );
@@ -50,8 +50,14 @@ function ContactBriefInner() {
     const feats = searchParams.get("features");
     const scenarioId = searchParams.get("scenario");
 
-    if (svc && SERVICES_CONTENT.items.some((item) => item.title === svc)) {
-      setSelectedService(svc);
+    if (svc) {
+      const validIds = svc
+        .split(",")
+        .map((id) => id.trim())
+        .filter((id) => services.some((item) => item.id === id));
+      if (validIds.length > 0) {
+        setSelectedServiceIds(validIds);
+      }
     }
 
     if (tl && (CONTACT_CONTENT.timelines as readonly string[]).includes(tl)) {
@@ -61,7 +67,6 @@ function ContactBriefInner() {
     if (scenarioId) {
       const matched = HOME_CONTENT.scenarios.find((s) => s.id === scenarioId);
       if (matched) {
-        setSelectedService(matched.recommendedService);
         setSelectedTimeline(matched.recommendedTimeline);
         setPrefilledBadge(`Scenario: ${matched.pillLabel}`);
         setDetails((prev) =>
@@ -103,6 +108,17 @@ function ContactBriefInner() {
     return { engagementModel, sprintCadence };
   }, [selectedTimeline]);
 
+  const selectedServiceObjects = useMemo(
+    () => services.filter((s) => selectedServiceIds.includes(s.id)),
+    [selectedServiceIds]
+  );
+
+  function toggleService(id: string) {
+    setSelectedServiceIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !details.trim()) {
@@ -123,7 +139,8 @@ function ContactBriefInner() {
           name,
           email,
           company,
-          service: selectedService,
+          serviceIds: selectedServiceIds,
+          serviceTitles: selectedServiceObjects.map((s) => s.title),
           timeline: selectedTimeline,
           budget: selectedBudget,
           details,
@@ -158,6 +175,17 @@ function ContactBriefInner() {
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left: Interactive One-Tap Scoping Builder */}
             <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(11,17,32,0.14)] sm:p-8 lg:col-span-8 lg:p-10">
+              {!submittedRef && (
+                <div className="mb-6 border-b border-[#E2E8F0] pb-6">
+                  <h2 className="font-heading text-2xl font-bold text-[#0B1120]">
+                    Tell us what you want to build
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                    A few lines is enough. A real person from our team will reply within 24 hours, usually sooner. No sales scripts.
+                  </p>
+                </div>
+              )}
+
               {prefilledBadge && !submittedRef && (
                 <div className="mb-6 flex items-center gap-2.5 rounded-xl border border-cyan-500/25 bg-cyan-50/50 px-4 py-3 text-xs font-medium text-[#0B1120]">
                   <span className="h-2 w-2 shrink-0 rounded-full libream-gradient" />
@@ -170,35 +198,26 @@ function ContactBriefInner() {
 
               {submittedRef ? (
                 <motion.div
+                  role="status"
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="rounded-2xl border border-cyan-500/30 bg-cyan-50/40 p-7"
                 >
                   <div className="flex items-start gap-4">
-                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#06B6D4]" />
+                    <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#06B6D4]" aria-hidden="true" />
                     <div>
                       <p className="font-mono text-xs font-bold text-[#2563EB]">
                         BRIEF REFERENCE: {submittedRef}
                       </p>
                       <h2 className="mt-1 font-heading text-2xl font-bold text-[#0B1120]">
-                        Technical scoping brief logged
+                        Message received
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                        Thank you,{" "}
+                        Thank you! We&apos;ve got your message. Your reference is{" "}
                         <strong className="font-semibold text-[#0B1120]">
-                          {name}
+                          {submittedRef}
                         </strong>
-                        {company ? ` (${company})` : ""}. We received your brief
-                        for{" "}
-                        <strong className="font-semibold text-[#0B1120]">
-                          {selectedService}
-                        </strong>{" "}
-                        ({selectedTimeline} • {selectedBudget}) and will reply
-                        to{" "}
-                        <strong className="font-semibold text-[#0B1120]">
-                          {email}
-                        </strong>{" "}
-                        within 24 hours with next steps.
+                        . We&apos;ll write back within 24 hours.
                       </p>
                       <button
                         type="button"
@@ -222,30 +241,43 @@ function ContactBriefInner() {
                   noValidate
                   className="space-y-7"
                 >
-                  {/* Step 01: Service Track */}
+                  {/* Step 01: Services (Multi-select grouped by Software & Growth) */}
                   <div>
                     <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                      01 / Select Engineering Track
+                      01 / Select Services (choose one or more)
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {SERVICES_CONTENT.items.map((svc) => {
-                        const isSelected = selectedService === svc.title;
-                        return (
-                          <button
-                            key={svc.id}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() => setSelectedService(svc.title)}
-                            className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:text-[13px] ${
-                              isSelected
-                                ? "border-transparent libream-gradient text-white shadow-sm"
-                                : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0B1120]"
-                            }`}
-                          >
-                            {svc.number} · {svc.title}
-                          </button>
-                        );
-                      })}
+                    <div className="space-y-4">
+                      {(["Software", "Growth"] as const).map((group) => (
+                        <div key={group}>
+                          <p className="mb-2 text-xs font-semibold text-[#0B1120]">
+                            {group}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {services
+                              .filter((svc) => svc.category === group)
+                              .map((svc) => {
+                                const isSelected = selectedServiceIds.includes(
+                                  svc.id
+                                );
+                                return (
+                                  <button
+                                    key={svc.id}
+                                    type="button"
+                                    aria-pressed={isSelected}
+                                    onClick={() => toggleService(svc.id)}
+                                    className={`cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 sm:text-[13px] ${
+                                      isSelected
+                                        ? "border-transparent libream-gradient text-white shadow-sm"
+                                        : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0B1120]"
+                                    }`}
+                                  >
+                                    {svc.number} · {svc.title}
+                                  </button>
+                                );
+                              })}
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -419,10 +451,12 @@ function ContactBriefInner() {
                 <dl className="mt-4 space-y-3 text-xs">
                   <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
                     <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-                      Selected Track
+                      Selected Services
                     </dt>
-                    <dd className="mt-0.5 font-heading text-sm font-bold text-[#0B1120]">
-                      {selectedService}
+                    <dd className="mt-1 font-heading text-sm font-bold text-[#0B1120]">
+                      {selectedServiceObjects.length > 0
+                        ? selectedServiceObjects.map((s) => s.title).join(", ")
+                        : "None selected yet"}
                     </dd>
                   </div>
 

@@ -5,7 +5,16 @@ import { getDb } from "@/lib/firebase";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, company, service, timeline, budget, details } = body;
+    const {
+      name,
+      email,
+      company,
+      serviceIds,
+      serviceTitles,
+      timeline,
+      budget,
+      details,
+    } = body;
 
     if (!name?.trim() || !email?.trim() || !details?.trim()) {
       return NextResponse.json(
@@ -30,7 +39,8 @@ export async function POST(request: Request) {
         name: name.trim(),
         email: email.trim(),
         company: company?.trim() || "N/A",
-        service,
+        serviceIds: Array.isArray(serviceIds) ? serviceIds : [],
+        serviceTitles: Array.isArray(serviceTitles) ? serviceTitles : [],
         timeline,
         budget,
         details: details.trim(),
