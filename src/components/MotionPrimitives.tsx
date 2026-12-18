@@ -49,11 +49,10 @@ export function SectionHeading({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24, rotateX: 8 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      style={{ transformPerspective: 1000 }}
-      transition={{ duration: 0.65, ease: LIBREAM_EASE }}
+      transition={{ duration: 0.45, ease: LIBREAM_EASE }}
       className={isCenter ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
     >
       <div
